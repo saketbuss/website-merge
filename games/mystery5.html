@@ -260,14 +260,6 @@
           <h2 id="section-title" class="text-2xl font-bold text-white tracking-tight">Fresh Mix For You</h2>
           <p id="section-subtitle" class="text-sm text-zinc-400 mt-0.5">A curated mix of different artists — click any track to play</p>
         </div>
-      </header>
-
-      <!-- Section Title & Status -->
-      <div class="flex items-center justify-between mb-6">
-        <div>
-          <h2 id="section-title" class="text-2xl font-bold text-white tracking-tight">Trending & Featured</h2>
-          <p id="section-subtitle" class="text-sm text-zinc-400 mt-0.5">Click any track to stream high-quality audio preview</p>
-        </div>
         <div id="results-badge" class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-zinc-900 border border-zinc-800 text-zinc-400">
           0 tracks
         </div>
@@ -358,148 +350,99 @@
         </div>
         <div class="min-w-0 flex-1">
           <h4 id="player-title" class="text-sm font-semibold text-white truncate">Select a track to play</h4>
-          <p id="player-artist" class="text-xs text-zinc-400 truncate">Ready to stream</p>
+          <p id="player-artist" class="text-xs text-zinc-400 truncate">Full track link player ready</p>
         </div>
         <button id="player-fav-btn" onclick="toggleCurrentFavorite()" class="p-2 rounded-xl text-zinc-400 hover:text-rose-400 transition shrink-0" title="Save to Liked Tracks">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
         </button>
       </div>
 
-      <!-- Center: Playback Controls & Scrubber -->
-      <div class="flex flex-col items-center w-full sm:w-1/3 max-w-md">
-        <div class="flex items-center gap-5 mb-1.5">
-          <button onclick="playPrevious()" class="p-2 text-zinc-400 hover:text-white transition" title="Previous Track">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
-          </button>
-          
-          <button id="play-pause-btn" onclick="togglePlayPause()" class="w-10 h-10 rounded-full bg-white hover:bg-emerald-400 text-zinc-950 flex items-center justify-center transition transform active:scale-95 shadow-lg">
-            <svg id="play-icon" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-            <svg id="pause-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-          </button>
+      <!-- Center: Full-Song Embed Link Player & Track Navigation -->
+      <div class="flex items-center justify-center gap-3 w-full sm:w-1/2 max-w-xl">
+        <button onclick="playPrevious()" class="p-2 text-zinc-400 hover:text-white transition shrink-0" title="Previous Track">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        </button>
 
-          <button onclick="playNext()" class="p-2 text-zinc-400 hover:text-white transition" title="Next Track">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
-          </button>
+        <div id="full-player-container" class="flex-1 h-20 rounded-xl overflow-hidden bg-zinc-950 border border-zinc-800 flex items-center justify-center relative">
+          <span id="full-player-placeholder" class="text-xs text-zinc-500 px-3 text-center">Click any song card to load the full track player</span>
+          <iframe
+            id="full-track-iframe"
+            class="hidden w-full h-full"
+            src=""
+            frameborder="0"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+          <audio id="fallback-audio" controls class="hidden w-full px-2"></audio>
         </div>
 
-        <div class="w-full flex items-center gap-2.5 text-[11px] font-medium text-zinc-400">
-          <span id="current-time" class="w-8 text-right tabular-nums">0:00</span>
-          <input type="range" id="seek-slider" min="0" max="100" value="0" class="flex-1" />
-          <span id="total-duration" class="w-8 tabular-nums">0:30</span>
-        </div>
+        <button onclick="playNext()" class="p-2 text-zinc-400 hover:text-white transition shrink-0" title="Next Track">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+        </button>
       </div>
 
-      <!-- Right: Volume & External Links -->
-      <div class="hidden sm:flex items-center justify-end gap-3 w-1/3">
-        <a id="open-spotify-search" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-zinc-300 flex items-center gap-1.5 transition" title="Find full track on Spotify">
-          <span>Full Track</span>
-          <svg class="w-3.5 h-3.5 text-[#1DB954]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+      <!-- Right: Spotify Link Player & Full Track Search -->
+      <div class="hidden sm:flex items-center justify-end gap-2.5 w-1/4">
+        <button onclick="toggleSpotifyModal(true)" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-zinc-200 transition" title="Paste a Spotify URL">
+          Paste Link
+        </button>
+        <a id="open-spotify-search" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-[#1DB954]/15 hover:bg-[#1DB954]/25 border border-[#1DB954]/30 text-xs font-semibold text-[#1DB954] flex items-center gap-1.5 transition" title="Open full track on Spotify">
+          <span>Spotify</span>
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
         </a>
-
-        <div class="flex items-center gap-2">
-          <svg class="w-4 h-4 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
-          <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.8" class="w-20" />
-        </div>
       </div>
 
     </div>
   </footer>
 
-  <!-- Hidden HTML5 Audio Element -->
-  <audio id="audio-player" preload="none"></audio>
-
   <script>
     // ==========================================
-    // Application State
+    // App State & DOM References
     // ==========================================
     const state = {
+      currentView: 'home',
+      lastQuery: '',
       tracks: [],
       homeMixTracks: [],
       favorites: JSON.parse(localStorage.getItem('aether_favorites') || '[]'),
       currentTrack: null,
       currentIndex: -1,
-      isPlaying: false,
-      currentView: 'home', // 'home' | 'discover' | 'favorites'
-      lastQuery: ''
+      isPlaying: false
     };
 
-    // DOM Elements
-    const audio = document.getElementById('audio-player');
-    const tracksGrid = document.getElementById('tracks-grid');
-    const loadingGrid = document.getElementById('loading-grid');
-    const emptyState = document.getElementById('empty-state');
     const searchForm = document.getElementById('search-form');
     const searchInput = document.getElementById('search-input');
-    const seekSlider = document.getElementById('seek-slider');
-    const volumeSlider = document.getElementById('volume-slider');
+    const loadingGrid = document.getElementById('loading-grid');
+    const tracksGrid = document.getElementById('tracks-grid');
+    const emptyState = document.getElementById('empty-state');
 
     // ==========================================
-    // Initialization & Event Listeners
+    // Initialization & Catalog Fetching
     // ==========================================
-    window.addEventListener('DOMContentLoaded', () => {
-      updateFavCount();
+    document.addEventListener('DOMContentLoaded', () => {
       renderSkeletons();
-      fetchHomeMix();
-      audio.volume = volumeSlider.value;
+      updateFavCount();
+      loadHomeMix();
+
+      searchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const query = searchInput.value.trim();
+        if (!query) return;
+        state.lastQuery = query;
+        switchView('discover', false);
+        fetchMusic(query);
+      });
     });
 
-    searchForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const query = searchInput.value.trim();
-      if (!query) return;
-      state.lastQuery = query;
-      switchView('discover', false);
-      fetchMusic(query);
-    });
-
-    // Audio Events
-    audio.addEventListener('timeupdate', () => {
-      if (!audio.duration) return;
-      const progress = (audio.currentTime / audio.duration) * 100;
-      seekSlider.value = progress;
-      document.getElementById('current-time').textContent = formatTime(audio.currentTime);
-      document.getElementById('total-duration').textContent = formatTime(audio.duration);
-    });
-
-    audio.addEventListener('ended', () => {
-      playNext();
-    });
-
-    audio.addEventListener('play', () => {
-      state.isPlaying = true;
-      updatePlayerUI();
-    });
-
-    audio.addEventListener('pause', () => {
-      state.isPlaying = false;
-      updatePlayerUI();
-    });
-
-    seekSlider.addEventListener('input', () => {
-      if (!audio.duration) return;
-      audio.currentTime = (seekSlider.value / 100) * audio.duration;
-    });
-
-    volumeSlider.addEventListener('input', () => {
-      audio.volume = volumeSlider.value;
-    });
-
-    // ==========================================
-    // API Fetching (iTunes Search API)
-    // ==========================================
-    async function fetchHomeMix() {
+    async function loadHomeMix() {
       showLoading(true);
-      document.getElementById('section-title').textContent = 'Fresh Mix For You';
-      document.getElementById('section-subtitle').textContent = 'Loading a variety of trending artists...';
-
-      // Fetch a diverse set of popular artists so Home isn't stuck on one artist
-      const seedArtists = ['The Weeknd', 'Billie Eilish', 'Kendrick Lamar', 'Sabrina Carpenter', 'Tame Impala'];
+      const artists = ['The Weeknd', 'Sabrina Carpenter', 'Kendrick Lamar', 'Billie Eilish', 'Tame Impala'];
       try {
-        const requests = seedArtists.map(artist =>
+        const requests = artists.map(artist =>
           fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(artist)}&media=music&entity=song&limit=4`)
-            .then(res => res.json())
+            .then(r => r.ok ? r.json() : { results: [] })
+            .catch(() => ({ results: [] }))
         );
-
         const responses = await Promise.all(requests);
         const mixed = [];
 
@@ -519,7 +462,7 @@
             });
         });
 
-        // Shuffle the mixed tracks so different artists appear side-by-side
+        // Shuffle the mixed tracks so different artists appear throughout
         for (let i = mixed.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
           [mixed[i], mixed[j]] = [mixed[j], mixed[i]];
@@ -539,7 +482,7 @@
     async function fetchMusic(query) {
       showLoading(true);
       document.getElementById('section-title').textContent = `Results for "${query}"`;
-      document.getElementById('section-subtitle').textContent = 'Fetching live audio previews...';
+      document.getElementById('section-subtitle').textContent = 'Fetching tracks...';
 
       try {
         const encodedQuery = encodeURIComponent(query);
@@ -559,7 +502,6 @@
             title: item.trackName,
             artist: item.artistName,
             album: item.collectionName,
-            // Upgrade 100x100 artwork to crisp 400x400 high-res artwork
             artwork: item.artworkUrl100 ? item.artworkUrl100.replace('100x100bb', '400x400bb') : 'https://placehold.co/400x400/18181b/34d399?text=Music',
             previewUrl: item.previewUrl,
             genre: item.primaryGenreName || 'Music'
@@ -579,6 +521,119 @@
       state.lastQuery = term;
       switchView('discover', false);
       fetchMusic(term);
+    }
+
+    // ==========================================
+    // Playback Controls (Full-Song Streaming)
+    // ==========================================
+    function getActiveList() {
+      if (state.currentView === 'favorites') return state.favorites;
+      if (state.currentView === 'home') return state.homeMixTracks;
+      return state.tracks;
+    }
+
+    async function findFullSongStream(title, artist) {
+      // 1. Try Audius Decentralized Music Network (Full-Length Free Streaming)
+      const audiusHosts = [
+        'https://discoveryprovider.audius.co',
+        'https://discoveryprovider2.audius.co',
+        'https://discoveryprovider3.audius.co'
+      ];
+      const cleanQuery = `${title} ${artist}`.replace(/\(.*?\)|\[.*?\]/g, '').trim();
+
+      for (const host of audiusHosts) {
+        try {
+          const controller = new AbortController();
+          const tid = setTimeout(() => controller.abort(), 3500);
+          const res = await fetch(`${host}/v1/tracks/search?query=${encodeURIComponent(cleanQuery)}&app_name=AetherMusic`, {
+            signal: controller.signal
+          });
+          clearTimeout(tid);
+          if (!res.ok) continue;
+          const json = await res.json();
+          const tracks = json.data || [];
+          const match = tracks.find(t => t.duration >= 60) || tracks[0];
+          if (match && match.id) {
+            return {
+              url: `${host}/v1/tracks/${match.id}/stream?app_name=AetherMusic`,
+              source: 'Audius Full Stream'
+            };
+          }
+        } catch (e) {
+          // Try next host
+        }
+      }
+
+      // 2. Try Internet Archive Audio Collection (Full-Length Tracks)
+      try {
+        const iaQuery = encodeURIComponent(`title:("${title}") AND creator:("${artist}") AND mediatype:(audio)`);
+        const iaRes = await fetch(`https://archive.org/advancedsearch.php?q=${iaQuery}&fl[]=identifier,title&rows=3&page=1&output=json`);
+        if (iaRes.ok) {
+          const iaData = await iaRes.json();
+          const docs = (iaData.response && iaData.response.docs) || [];
+          for (const doc of docs) {
+            const metaRes = await fetch(`https://archive.org/metadata/${doc.identifier}`);
+            if (!metaRes.ok) continue;
+            const meta = await metaRes.json();
+            const mp3 = (meta.files || []).find(f => f.name && f.name.toLowerCase().endsWith('.mp3'));
+            if (mp3) {
+              return {
+                url: `https://archive.org/download/${doc.identifier}/${encodeURIComponent(mp3.name)}`,
+                source: 'Internet Archive Full Audio'
+              };
+            }
+          }
+        }
+      } catch (e) {
+        // Fallback below
+      }
+
+      return null;
+    }
+
+    async function playTrackAtIndex(index) {
+      const list = getActiveList();
+      if (index < 0 || index >= list.length) return;
+
+      const selected = list[index];
+      state.currentIndex = index;
+      state.currentTrack = selected;
+      state.isPlaying = true;
+
+      const iframe = document.getElementById('full-track-iframe');
+      const audioPlayer = document.getElementById('fallback-audio');
+      const placeholder = document.getElementById('full-player-placeholder');
+
+      // Reset players
+      iframe.src = '';
+      iframe.classList.add('hidden');
+      audioPlayer.pause();
+      audioPlayer.classList.add('hidden');
+      placeholder.textContent = `Loading full song: "${selected.title}"...`;
+      placeholder.classList.remove('hidden');
+
+      updatePlayerUI();
+      renderTracks(list);
+
+      const fullStream = await findFullSongStream(selected.title, selected.artist);
+
+      // Abort if user switched to another track while loading
+      if (!state.currentTrack || state.currentTrack.id !== selected.id) return;
+
+      placeholder.classList.add('hidden');
+      audioPlayer.classList.remove('hidden');
+
+      if (fullStream && fullStream.url) {
+        audioPlayer.src = fullStream.url;
+        audioPlayer.play().catch(() => {});
+        showToast(`Playing full track via ${fullStream.source}`);
+      } else {
+        audioPlayer.src = selected.previewUrl;
+        audioPlayer.play().catch(() => {});
+        showToast('Full track restricted by label — playing preview (or click Spotify on right)');
+      }
+
+      audioPlayer.onended = () => playNext();
     }
 
     // ==========================================
@@ -624,9 +679,9 @@
       tracksGrid.classList.add('grid');
 
       if (state.currentView === 'discover') {
-        document.getElementById('section-subtitle').textContent = 'Click any card to stream 30s high-quality preview';
+        document.getElementById('section-subtitle').textContent = 'Click any card to load the full song in the link player';
       } else if (state.currentView === 'home') {
-        document.getElementById('section-subtitle').textContent = 'A curated mix of different artists — click any track to play';
+        document.getElementById('section-subtitle').textContent = 'A curated mix of different artists — click any track for the full song';
       }
 
       tracksGrid.innerHTML = trackList.map((track, idx) => {
@@ -684,51 +739,8 @@
     }
 
     // ==========================================
-    // Playback Controls
+    // Navigation & Queue Controls
     // ==========================================
-    function getActiveList() {
-      if (state.currentView === 'favorites') return state.favorites;
-      if (state.currentView === 'home') return state.homeMixTracks;
-      return state.tracks;
-    }
-
-    function playTrackAtIndex(index) {
-      const list = getActiveList();
-      if (index < 0 || index >= list.length) return;
-
-      const selected = list[index];
-
-      // If clicking the currently active track, toggle play/pause
-      if (state.currentTrack && state.currentTrack.id === selected.id) {
-        togglePlayPause();
-        return;
-      }
-
-      state.currentIndex = index;
-      state.currentTrack = selected;
-      audio.src = selected.previewUrl;
-      audio.play().catch(() => {
-        showToast('Playback blocked by browser. Click play to start.');
-      });
-
-      updatePlayerUI();
-      renderTracks(list);
-    }
-
-    function togglePlayPause() {
-      if (!state.currentTrack) {
-        const list = getActiveList();
-        if (list.length > 0) playTrackAtIndex(0);
-        return;
-      }
-
-      if (audio.paused) {
-        audio.play();
-      } else {
-        audio.pause();
-      }
-    }
-
     function playNext() {
       const list = getActiveList();
       if (list.length === 0) return;
@@ -739,27 +751,17 @@
     function playPrevious() {
       const list = getActiveList();
       if (list.length === 0) return;
-      if (audio.currentTime > 3) {
-        audio.currentTime = 0;
-        return;
-      }
       const prevIdx = (state.currentIndex - 1 + list.length) % list.length;
       playTrackAtIndex(prevIdx);
     }
 
     function updatePlayerUI() {
-      const playIcon = document.getElementById('play-icon');
-      const pauseIcon = document.getElementById('pause-icon');
       const eq = document.getElementById('player-eq');
 
       if (state.isPlaying) {
-        playIcon.classList.add('hidden');
-        pauseIcon.classList.remove('hidden');
         eq.classList.remove('hidden');
         eq.classList.add('flex');
       } else {
-        playIcon.classList.remove('hidden');
-        pauseIcon.classList.add('hidden');
         eq.classList.add('hidden');
         eq.classList.remove('flex');
       }
@@ -769,7 +771,7 @@
         document.getElementById('player-artist').textContent = state.currentTrack.artist;
         document.getElementById('player-artwork').src = state.currentTrack.artwork;
 
-        // Update Spotify direct search link for full song
+        // Update Spotify direct search link & pre-fill the Spotify Link Modal
         const spotifyQuery = encodeURIComponent(`${state.currentTrack.title} ${state.currentTrack.artist}`);
         document.getElementById('open-spotify-search').href = `https://open.spotify.com/search/${spotifyQuery}`;
 
@@ -889,8 +891,13 @@
       iframe.src = embedUrl;
       iframe.height = height;
 
-      // Pause internal preview player so audio doesn't overlap
-      if (!audio.paused) audio.pause();
+      // Stop the bottom bar full-track iframe so audio doesn't overlap
+      const bottomIframe = document.getElementById('full-track-iframe');
+      if (bottomIframe) bottomIframe.src = '';
+      const fallbackAudio = document.getElementById('fallback-audio');
+      if (fallbackAudio) fallbackAudio.pause();
+      state.isPlaying = false;
+      updatePlayerUI();
       showToast(`Loaded Spotify ${type}!`);
     }
 
