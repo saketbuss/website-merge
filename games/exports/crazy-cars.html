@@ -1,16 +1,21 @@
 <!DOCTYPE html>
-            <html>
-            <head>
-                <base href="https://rawcdn.githack.com/bubbls/UGS-Assets/df3f505bea1fcfbe3f7e0e64c384e9ec15b47ee1/crazy%20cars/">
-                <meta charset="utf-8">
-                <link rel="stylesheet" type="text/css" href="styles.css">
-                <script src="patch/poki-sdk.js"></script>
-                <script src="playcanvas-stable.min.js"></script>
-                <script src="settings__.js"></script>
-            </head>
-            <body style="margin:0;padding:0;overflow:hidden;background:#000;">
-                <script src="modules__.js"></script>
-                <script src="start__.js"></script>
-                <script src="loading__.js"></script>
-            </body>
-            </html>
+<html>
+  <head>
+    <base href="https://rawcdn.githack.com/genizy/assets/main/madalin-stunt-cars-2/">d
+    <title>Saket Games</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="title" content="Saket Games" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/x-icon" href="img/logo.jpg" />
+    <script src="js/UnityLoader.js"></script>
+    <script>
+      var gameInstance = UnityLoader.instantiate("gameContainer", "game.json");
+      alert("Welcome to Sakets Games! Make sure you give this game time to load, it takes some time. If it takes more than 5 minutes, refresh the page!");
+    </script>
+  </head>
+  <body style="margin: 0; overflow: hidden;">
+    <div class="webgl-content" style="width: 100%; height: 100%; overflow: hidden;">
+      <div id="gameContainer" style="width: 100%; height: 100%; overflow: hidden;"></div>
+    </div>
+  </body>
+</html>
