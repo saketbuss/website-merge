@@ -351,13 +351,15 @@ wm.frameWindow=frameWindow;
 OS.launch = function(id,o={}){
   const a=OS.app(id); if(!a) return;
   if(a.kind==='sys') return OS.apps.open(a,o);
+  const focusGame = W=>{ if(a.kind==='game') W.el.querySelector('iframe')?.focus(); };
   const existing=OS.winOf(id)[0];
-  if(existing){ restore(existing); focus(existing); return existing; }
+  if(existing){ restore(existing); focus(existing); focusGame(existing); return existing; }
   S.recent=[id,...S.recent.filter(x=>x!==id)].slice(0,12); OS.save(); OS.wm.refreshWidgets('recents');
   const external=!a.local && a.kind==='link', url=a.path||a.url;
   const fw=frameWindow(a,url,external);
   const W=OS.openWindow({appId:id,key:id,title:a.name,body:fw.kids,w:external?1000:960,h:external?680:640,
     tools:[{label:'⟳',title:'Reload',run:()=>{ fw.f.src=fw.f.src; }},{label:'⛶',title:'Full screen',run:w=>fullscreen(w)}]});
+  focusGame(W);
   return W;
 };
 OS.openUrl = function(url,o={}){
